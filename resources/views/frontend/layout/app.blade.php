@@ -32,6 +32,7 @@
         <meta name="twitter:image" content="../../../../unistudio.co/html/innovar/assets/images/common/seo-image.jpg">
 
         <link rel="canonical" href="https://unistudio.co/html/innovar/">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 
        <!-- preload head styles -->
         <link rel="preload" href="{{ asset('assets1/css/unicons.min.css') }}" as="style">
@@ -78,17 +79,107 @@
         <!-- include scripts -->
         <script src="{{ asset('assets1/js/uni-core/js/uni-core-bundle.min.js') }}"></script>
 <style>
-    .uc-header {
-    background-color: transparent !important; /* কোনো background color থাকবে না */
-    position: absolute; /* slider এর ওপর overlay করতে */
-    width: 100%;
-    top: 0;
-    left: 0;
-    z-index: 9999; /* সব উপরের দিকে দেখানোর জন্য */
+
+
+/* Wave animation */
+.whatsapp-wave::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    background: rgba(37, 211, 102, 0.4); /* WhatsApp green with transparency */
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    animation: wave 1.5s infinite;
+    z-index: -1; /* button এর নিচে */
+}
+
+@keyframes wave {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 0.3;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
 }
 
 
+
+
+
+
+
+
+
+/* Default header: transparent with white text */
+.uc-header {
+    /* background-color: transparent !important; */
+    background-color: white !important;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* Header er sob link white thakbe */
+.uc-header a {
+    color: black !important;
+    transition: color 0.3s ease;
+}
+
+/* Header links সব white */
+.uc-header a {
+    color: black !important;
+    transition: color 0.3s ease;
+}
+
+/* Dropdown এর ভিতরের link সবসময় black হবে */
+.uc-header .uc-navbar-dropdown a {
+    color: black !important;
+}
+
+/* Dropdown hover color চাইলে */
+.uc-header .uc-navbar-dropdown a:hover {
+    color: #007bff !important; /* blue hover */
+}
+
+
+/* Scrolled state: black text + background */
+.uc-header.scrolled {
+    background-color: white !important; /* header bg after scroll */
+}
+
+.uc-header.scrolled a {
+    color: black !important; /* link color after scroll */
+}
+.uc-navbar-dropdown{
+    
+}
 </style>
+
+<script>
+// Detect scroll and toggle 'scrolled' class
+window.addEventListener('scroll', function() {
+    const header = document.querySelector('.uc-header');
+    if (window.scrollY > 50) { // start changing after 50px scroll
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+</script>
+
     </head>
     <body class="uni-body panel bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-200 overflow-x-hidden">
 
@@ -313,15 +404,34 @@
             </div>
         </div>
 
-        <!--  Bottom Actions Sticky -->
-        <div class="backtotop-wrap position-fixed bottom-0 end-0 z-99 m-2 vstack">
+   
+<div class="position-fixed bottom-0 end-0 z-99 m-3 d-flex flex-row align-items-end gap-2 backtotop-wrap">
+
+    <!-- WhatsApp Button -->
+ <a href="https://wa.me/8801511" target="_blank"
+   class="btn btn-sm bg-success text-white w-40px h-40px rounded-circle d-flex align-items-center justify-content-center whatsapp-wave"
+   style="font-size: 30px; position: relative; overflow: visible;">
+    <i class="uil uil-whatsapp"></i>
+</a>
+    <!-- Back to Top Button -->
+    <a class="btn btn-sm bg-primary text-white w-40px h-40px rounded-circle d-flex align-items-center justify-content-center"
+       href="#top" data-uc-backtotop>
+        <i class="icon-2 unicon-chevron-up"></i>
+    </a>
+
+
+</div>
+
+
+     <!--  Bottom Actions Sticky -->
+        <!-- <div class="backtotop-wrap position-fixed bottom-0 end-0 z-99 m-2 vstack">
             <a class="btn btn-sm bg-primary text-white w-40px h-40px rounded-circle" href="to_top.html" data-uc-backtotop>
                 <i class="icon-2 unicon-chevron-up"></i>
             </a>
-        </div>
+        </div> -->
 
         <!-- Header start -->
-        <header class="uc-header uc-navbar-sticky-wrap z-999 ft-tertiary" data-uc-sticky="start: 170; show-on-up: true; animation: uc-animation-slide-top; sel-target: .uc-navbar-container; cls-active: uc-navbar-sticky; cls-inactive: uc-navbar-transparent; end: ! *;">
+        <header class="uc-header uc-navbar-sticky-wrap z-999 ft-tertiary" data-uc-sticky="start: 170;  animation: uc-animation-slide-top; sel-target: .uc-navbar-container; cls-active: uc-navbar-sticky; cls-inactive: uc-navbar-transparent; end: ! *;">
             <nav class="uc-navbar-container ft-tertiary z-1" data-anime="translateY: [-40, 0]; opacity: [0, 1]; easing: easeOutExpo; duration: 750; delay: 0;">
                 <div class="uc-center-navbar panel z-2">
                     <div class="container max-w-2xl">
@@ -329,27 +439,88 @@
                             <div class="uc-navbar-left">
                                 <div class="uc-logo">
                                     <a href="index.html">
-                                        <img class="w-128px xl:w-150px" src="{{asset('assets1/images/NRB logo2.png')}}" style="height:100px;"alt="NRB SOFTWARE">
+                                        <img class="w-128px xl:w-150px" src="{{asset('assets1/images/NRB logo2.png')}}" style="height:70px;"alt="NRB SOFTWARE">
                                     </a>
                                 </div>
                             </div>
                             <div class="uc-navbar-center">
                                 <ul class="uc-navbar-nav gap-4 fs-5 xl:fs-4 fw-bold d-none lg:d-flex" style="--uc-nav-height: 100px">
-                                    <li><a href="page-services.html" data-uc-cursor="md bg-white opacity-10" class="text-white">Home</a></li>
-                                    <li><a href="page-services.html" data-uc-cursor="md bg-white opacity-10"class="text-white">Services</a></li>
-                                    <li><a href="page-case-study.html" data-uc-cursor="md bg-white opacity-10"class="text-white">Case Studies</a></li>
-                                    <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10"class="text-white">Insights</a></li>
-                                    <li><a href="page-about.html" data-uc-cursor="md bg-white opacity-10"class="text-white">About</a></li>
-                                    <li>
-                                        <a href="#" data-uc-cursor="md bg-white opacity-10" class="text-white">More <span class="text-white hover:text-white" data-uc-navbar-parent-icon></span></a>
-                                        <div class="uc-navbar-dropdown ft-tertiary text-unset p-3 xl:p-5 fs-5 hide-scrollbar rounded-0" data-uc-drop=" offset: 0; boundary: !.uc-navbar; stretch: x; animation: uc-animation-slide-top-small; duration: 150;">
+                                    <li><a href="{{ url('/') }}" data-uc-cursor="md bg-white opacity-10" >Home</a></li>
+                                    <!-- <li><a href="page-services.html" data-uc-cursor="md bg-white opacity-10">Services</a></li> -->
+                                     <li>
+                                        <a href="#" data-uc-cursor="md bg-white opacity-10" >Services <span class="text-white hover:text-white" data-uc-navbar-parent-icon></span></a>
+                                        <div class=" c uc-navbar-dropdown ft-tertiary text-unset p-3 xl:p-5 fs-5 hide-scrollbar rounded-0" data-uc-drop=" offset: 0; boundary: !.uc-navbar; stretch: x; animation: uc-animation-slide-top-small; duration: 150;">
                                             <div class="row child-cols g-4" data-uc-grid>
                                                 <div>
                                                     <div class="row child-cols g-4" data-uc-grid>
                                                         <div>
                                                             <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1">Main Pages</li>
-                                                                <li><a href="index.html" data-uc-cursor="md bg-white opacity-10">Home 01</a></li>
+                                                                <li class="uc-nav-header fs-4 mb-1 ">Main Pages</li>
+                                                                <li><a href="index.html" data-uc-cursor="md bg-white opacity-10 ">Home 01</a></li>
+                                                               
+                                                                <li>
+                                                                    <a href="index-5.html" data-uc-cursor="md bg-white opacity-10">Home 05 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
+                                                                </li>
+                                                                <li>
+                                                                    <a href="index-6.html" data-uc-cursor="md bg-white opacity-10">Home 06 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
+                                                                </li>
+                                                                <li>
+                                                                    <a href="index-7.html" data-uc-cursor="md bg-white opacity-10">Home 07 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
+                                                                </li>
+            
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
+                                                                <li class="uc-nav-header fs-4 mb-1">CMS Pages</li>
+                                                                <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Modern</a></li>
+                                                                <li><a href="blog-classic.html" data-uc-cursor="md bg-white opacity-10">Classic</a></li>
+                                                               
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
+                                                                <li class="uc-nav-header fs-4 mb-1">Shop Pages</li>
+                                                                <li><a href="shop.html" data-uc-cursor="md bg-white opacity-10">Grid 4 cols</a></li>
+                                                                <li><a href="shop-3.html" data-uc-cursor="md bg-white opacity-10">Grid 3 cols</a></li>
+                                                               
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
+                                                                <li class="uc-nav-header fs-4 mb-1">Other pages</li>
+                                                                <li><a href="sign-in.html" data-uc-cursor="md bg-white opacity-10">Sign in</a></li>
+                                                                <li><a href="sign-up.html" data-uc-cursor="md bg-white opacity-10">Sign up</a></li>
+                                                               
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-3">
+                                                    <div class="panel w-100 overflow-hidden">
+                                                        <div class="ratio ratio-3x4 overflow-hidden rounded">
+                                                            <img src="../assets/images/common/menu-banner.jpg" alt="Let's build anything with Innovar!">
+                                                            <a class="position-cover" href="https://themeforest.net/user/unistudioco/portfolio" data-uc-cursor="md bg-white opacity-10" target="_blank"></a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li><a href="{{route('product.index')}}" data-uc-cursor="md bg-white opacity-10">Products</a></li>
+                                    <li><a href="page-case-study.html" data-uc-cursor="md bg-white opacity-10">Case Studies</a></li>
+                                    <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Insights</a></li>
+                                    <li><a href="page-about.html" data-uc-cursor="md bg-white opacity-10">About</a></li>
+                                    <li>
+                                        <a href="#" data-uc-cursor="md bg-white opacity-10" >Resources <span class="text-white hover:text-white" data-uc-navbar-parent-icon></span></a>
+                                        <div class=" c uc-navbar-dropdown ft-tertiary text-unset p-3 xl:p-5 fs-5 hide-scrollbar rounded-0" data-uc-drop=" offset: 0; boundary: !.uc-navbar; stretch: x; animation: uc-animation-slide-top-small; duration: 150;">
+                                            <div class="row child-cols g-4" data-uc-grid>
+                                                <div>
+                                                    <div class="row child-cols g-4" data-uc-grid>
+                                                        <div>
+                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
+                                                                <li class="uc-nav-header fs-4 mb-1 ">Main Pages</li>
+                                                                <li><a href="index.html" data-uc-cursor="md bg-white opacity-10 ">Home 01</a></li>
                                                                 <li><a href="index-2.html" data-uc-cursor="md bg-white opacity-10">Home 02</a></li>
                                                                 <li><a href="index-3.html" data-uc-cursor="md bg-white opacity-10">Home 03</a></li>
                                                                 <li><a href="index-4.html" data-uc-cursor="md bg-white opacity-10">Home 04</a></li>
@@ -431,7 +602,7 @@
                             </div>
                             <div class="uc-navbar-right">
                                 <div class="d-none sm:d-flex">
-                                    <a class="fs-5 xl:fs-4 btn btn-sm xl:btn-md btn-primary text-none" href="sign-up.html" data-uc-cursor="md bg-white opacity-10">Get in touch</a>
+                                    <a class="fs-5 xl:fs-4 btn btn-sm xl:btn-md btn-primary text-none text-white" href="sign-up.html" data-uc-cursor="md bg-white opacity-10">Get in touch</a>
                                 </div>
                                 <div class="d-block lg:d-none">
                                     <a class="uc-menu-trigger text-white" href="#uc-menu-panel" data-uc-toggle></a>
@@ -450,11 +621,12 @@
             </main>
 
         <!-- Footer start -->
-        <footer id="uc-footer" class="uc-footer panel overflow-hidden">
-            <div class="footer-outer py-4 lg:py-6 xl:pt-9">
-                <div class="container max-w-2xl">
+        <footer id="uc-footer" class="uc-footer panel overflow-hidden pt-5">
+            <div class="footer-outer py-4 lg:py-6 xl:pt-9"  style="background-image: url('{{ asset('assets1/images/1000_F_574896681_Tnu3SFDpQ9MJaQFn3v5j24h3bxBooZKy.jpg') }}'); 
+               background-size: cover; background-position: center; background-repeat: no-repeat;">
+                <div class="container max-w-2xl" >
                     <div class="footer-inner vstack gap-4 lg:gap-6 xl:gap-8">
-                        <div class="uc-footer-widgets panel">
+                        <div class="uc-footer-widgets panel" >
                             <div class="row child-cols-6 lg:child-cols g-4 xl:g-8">
                                 <div class="col-12 xl:col-4">
                                     <div class="panel vstack items-start gap-3 sm:w-400px">
@@ -465,7 +637,7 @@
                                                 </a>
                                             </div>
                                         </div>
-                                        <p class="fs-5 xl:fs-4">
+                                        <p class="fs-5 xl:fs-4 text-white">
                                             A business consulting website typically offers <br class="d-none xl:d-block">
                                             a range of services to help clients improve <br class="d-none xl:d-block">
                                             e their businesses.
@@ -484,8 +656,8 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="panel">
-                                        <h5 class="uc-nav-header h5 sm:h4 mb-1 xl:mb-2">Main pages</h5>
+                                    <div class="panel text-white">
+                                        <h5 class="uc-nav-header h5 sm:h4 mb-1 xl:mb-2 text-white">Main pages</h5>
                                         <ul class="nav-y gap-1 fw-medium">
                                             <li><a href="page-about.html" data-uc-cursor="md bg-white opacity-10">About</a></li>
                                             <li><a href="page-services.html" data-uc-cursor="md bg-white opacity-10">Services</a></li>
@@ -497,8 +669,8 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <div class="panel">
-                                        <h5 class="uc-nav-header h5 sm:h4 mb-1 xl:mb-2">Shop pages</h5>
+                                    <div class="panel text-white">
+                                        <h5 class="uc-nav-header h5 sm:h4 mb-1 xl:mb-2 text-white">Shop pages</h5>
                                         <ul class="nav-y gap-1 fw-medium">
                                             <li><a href="shop.html" data-uc-cursor="md bg-white opacity-10">Shop</a></li>
                                             <li><a href="shop-sidebar.html" data-uc-cursor="md bg-white opacity-10">With sidebar</a></li>
@@ -510,9 +682,9 @@
                                         </ul>
                                     </div>
                                 </div>
-                                <div class="col-12 sm:col">
+                                <div class="col-12 sm:col text-white">
                                     <div class="vstack gap-1">
-                                        <h5 class="uc-nav-header h5 sm:h4 mb-1 xl:mb-2">Office</h5>
+                                        <h5 class="uc-nav-header h5 sm:h4 mb-1 xl:mb-2 text-white">Office</h5>
                                         <div class="vstack gap-2">
                                             <div class="hstack items-start gap-1">
                                                 <i class="icon icon-1 unicon-location mt-narrow"></i>
@@ -531,9 +703,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="uc-footer-bottom panel vstack lg:hstack gap-3 justify-center lg:justify-between pt-4 lg:pt-6 border-top">
+                        <div class="text-white uc-footer-bottom panel vstack lg:hstack gap-3 justify-center lg:justify-between pt-4 lg:pt-6 border-top">
                             <div class="vstack sm:hstack justify-center lg:justify-start items-center lg:items-start gap-1 lg:gap-2">
-                                <p>© 2024 <a href="#" class="text-primary text-none" data-uc-cursor="md bg-white opacity-10">Innovar</a> All Rights Reserved.</p>
+                                <p>© 2024 <a href="#" class="text-white text-none" data-uc-cursor="md opacity-10 ">Innovar</a> All Rights Reserved.</p>
                             </div>
                             <div class="hstack justify-center lg:justify-end gap-2 lg:gap-3">
                                 <div class="hstack gap-2">

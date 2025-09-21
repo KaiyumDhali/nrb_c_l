@@ -1,181 +1,328 @@
 @extends('frontend.layout.app')
 @section('title' ,'index')
+
+
+
+
 <style>
+
 @keyframes scroll-left {
     0% {
         transform: translateX(0);
     }
     100% {
-        transform: translateX(-50%);
+        transform: translateX(-200%);
     }
 }
+
+/* Brand slider wrapper overflow hidden & relative */
+.brand-slider-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+/* Brand slider flex & animation */
+.brand-slider {
+    display: flex;
+    gap: 2rem;
+    animation: scroll-left 20s linear infinite;
+}
+
+/* Optional: adjust image size */
+.brand-slider img {
+    height: 48px;
+    flex-shrink: 0;
+}
+
+
+.card-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 30px; /* padding boro kora holo */
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem; /* slightly boro font */
+  color: #333;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 220px; /* height boro kora holo */
+}
+
+.card-item:hover {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.floating-cards {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  animation: floatUpDown 6s ease-in-out infinite;
+}
+
+/* Floating animations */
+@keyframes floatRight {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(10px) translateX(8px); }
+}
+
+@keyframes floatLeft {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(10px) translateX(-8px); }
+}
+
+/* Assign animation */
+.float-right {
+  animation: floatRight 5s ease-in-out infinite;
+}
+
+.float-left {
+  animation: floatLeft 5s ease-in-out infinite;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .hero-bg {
+    height: auto !important;
+    padding: 60px 15px;
+  }
+  .card-item {
+    font-size: 0.9rem;
+    padding: 15px;
+  }
+}
+
+/* Default (mobile/tablet) height - already controlled by padding */
+.hero-bg {
+  min-height: auto; /* mobile e normal padding diye thakbe */
+}
+
+/* Laptop screen (768px - 1366px) height fix */
+@media (min-width: 768px) and (max-width: 1366px) {
+  .hero-bg {
+    min-height: 750px; /* laptop e ektu chhoto height */
+    display: flex;
+    align-items: center; /* vertically center */
+    padding: 100px 20px; /* padding komano holo */
+  }
+  .hero-bg .section-inner {
+    /* row vertical align thakbe */
+  }
+}
+
+/* Large screen (desktop) height fix */
+@media (min-width: 992px) {
+  .hero-bg {
+    min-height: 880px; /* boro screen e minimum 900px hobe */
+    display: flex;
+    align-items: center; /* vertically content center hobe */
+ padding: 200px 35px;
+  }
+    .hero-bg .section-inner {
+       /* row vertical align */
+  }
+}
+
 </style>
+
+
 @section('content')
         
         <!-- Wrapper start -->
         <div id="wrapper" class="wrap">
 
-            <!-- Hero start -->
-            <div id="hero_header" class="hero-header section panel overflow-hidden ">
-                <!-- <div class="section-outer panel bg-primary-25"> -->
-                    <div class="section-outer panel hero-bg" style="background-image: url('{{ asset('assets1/images/60371934355.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; height:900px;">
-                    <div class="container max-w-2xl hero-content" style="margin-top:200px;">
-                        <div class="section-inner panel">
-                            <!-- <img class="position-absolute top-0 w-650px h-650px xl:w-900px xl:h-900px z-1 d-none lg:d-block" src="../assets/images/common/circles.png" alt="hero" style="right: -20%" data-anime="opacity: [0, 1]; easing: spring(1, 80, 10, 0); duration: 750; delay: 600;"> -->
-                            <img class="position-absolute bottom-0 max-w-600px xl:max-w-800px z-1 d-none lg:d-block" src="../assets/images/hero/hero-06.png" alt="hero" data-anime="translateX: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 200});" style="right: -9%">
-                            <div class="row child-cols-12 justify-center items-center g-0">
-                                <div class="sm:col-10 lg:col">
-                                    <div class="panel vstack items-center lg:items-start gap-2 sm:gap-3 xl:gap-4 lg:max-w-500px xl:max-w-600px pt-6 lg:py-6 xl:py-9 text-center lg:text-start" data-anime="targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 200});">
-                                        <div class="panel">
-                                            <span class="fs-4 xl:fs-2 text-white">Expert Insights</span>
-                                            <h1 class="title h3 sm:h2 lg:h1 xl:display-5 mt-1 xl:mt-2 mb-0 text-white">
-                                                Empowering <br class="d-none lg:d-block">
-                                                Success Through Creative Strategies
-                                            </h1>
-                                        </div>
-                                        <p class="desc fs-5 sm:fs-4 xl:fs-2 text-white">
-                                            Discover our app for seamless rewards - access <br class="d-none lg:d-block">
-                                            perks, cashbacks, and savings effortlessly.
-                                        </p>
-                                        <a class="btn btn-md btn-primary fs-5 xl:fs-4 sm:px-4" href="#" data-uc-cursor="md bg-white opacity-10">
-                                            <span>Get Started</span>
-                                        </a>
-                                        <div class="panel vstack sm:hstack justify-center lg:justify-start gap-2 mt-1">
-                                            <div class="hstack justify-center gap-0">
-                                                <img src="../assets/images/avatars/08.jpg" alt="Avatar-image" class="w-56px h-56px xl:w-64px xl:h-64px rounded-circle border border-3 border-primary-25 dark:border-gray-900">
-                                                <img src="../assets/images/avatars/09.jpg" alt="Avatar-image" class="w-56px h-56px xl:w-64px xl:h-64px rounded-circle border border-3 border-primary-25 dark:border-gray-900 ms-n1">
-                                                <img src="../assets/images/avatars/10.jpg" alt="Avatar-image" class="w-56px h-56px xl:w-64px xl:h-64px rounded-circle border border-3 border-primary-25 dark:border-gray-900 ms-n1">
-                                            </div>
-                                            <span class="fw-medium">Let’s talk to an expert!</span>
-                                            <img class="position-absolute text-primary h-80px d-none xl:d-block" src="https://starplatethemes.com/php/innovar/assets/images/common/arrow-flip-02.svg" alt="vector" style="top: -109%; left: 33%" data-uc-svg="">
-                                        </div>
-                                    </div>
+        <!-- Hero start -->
+<div id="hero_header" class="hero-header section panel overflow-hidden">
+    <div class="section-outer panel hero-bg"
+        style="background-image: url('{{ asset('assets1/images/60371934355.png') }}'); 
+               background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+        <div class="section-inner panel container">
+            <div class="row align-items-center g-4 py-5">
+
+                <!-- Left content -->
+                <div class="col-12 col-lg-6 text-center text-lg-start">
+                    <div class="panel vstack items-center lg:items-start gap-3">
+                        <span class="fs-5 text-red">Expert Insights</span>
+                        <h1 class="title h3 sm:h2 lg:h1 text-white">
+                            Empowering <br class="d-none d-lg-block">
+                           Creative IT Strategies for Lasting Success
+                        </h1>
+                        <p class="desc fs-6 sm:fs-5 text-white">
+                            Discover our team for seamless collaboration – meet the minds driving innovation and success.
+                        </p>
+                        <a class="btn btn-md btn-primary fs-6 sm:fs-5 sm:px-4" href="#">
+                            <span>Get Started</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ✅ Right side cards -->
+                <div class="col-12 col-lg-6">
+                    <div class="floating-cards">
+                        <div class="row g-3">
+                            <!-- Top two cards (float right) -->
+                            <div class="col-6 col-sm-6 float-right">
+                                <div class="card-item h-100">
+                                    <h3><i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i></h3>
+                                    <p>850+ People Pre-vetted & Ready</p>
                                 </div>
-                                <div class="col-12 sm:col-9 lg:d-none">
-                                    <div class="panel" data-anime="translateX: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 200});">
-                                        <img src="../assets/images/hero/hero-06.png" alt="hero">
-                                    </div>
+                            </div>
+                            <div class="col-6 col-sm-6 float-right">
+                                <div class="card-item h-100">
+                                    <h3><i class="icon-2 xl:icon-3 unicon-event-schedule text-secondary"></i></h3>
+                                    <p>6+ Years Of Experience</p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom two cards (float left) -->
+                            <div class="col-6 col-sm-6 float-left">
+                                <div class="card-item h-100">
+                                    <h3><i class="icon-2 xl:icon-3 unicon-security text-secondary"></i></h3>
+                                    <p>88%+ Retention Employee Success Rate</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-6 float-left">
+                                <div class="card-item h-100">
+                                    <h3><i class="icon-2 xl:icon-3 unicon-event-schedule text-secondary"></i></h3>
+                                    <p>Fortune 100 Trusted Partner</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Hero End -->
-<!-- Section start -->
-<div id="uni_features" class="features section panel overflow-hidden pt-4 sm:pt-6 xl:pt-8">
-    <div class="section-outer panel">
-        <div class="container max-w-6xl mx-auto"> <!-- Wider container -->
-            <div class="section-inner panel">
 
-                <div class="row justify-center g-4" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 600; delay: anime.stagger(150, {start: 500});">
-
-                    <!-- Card 1 -->
-                    <div class="col-12 col-md-4">
-                        <div class="card shadow-md border-0 mb-5 feature-card" 
-                             style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
-                            <div class="card-body text-center">
-                                <div class="feature-item vstack gap-2 xl:gap-3 items-center">
-                                    <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
-                                          <i class="icon-2 xl:icon-3 unicon-event-schedule text-secondary"></i>
-                                    </div>
-                                    <div class="feature-content vstack gap-1 xl:gap-2">
-                                        <h2 class="title h4 xl:h3 m-0">Solid Planning</h2>
-                                        <p class="desc fs-6 xl:fs-4">Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="col-12 col-md-4">
-                        <div class="card shadow-lg border-0 mb-5 feature-card" 
-                             style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
-                            <div class="card-body text-center">
-                                <div class="feature-item vstack gap-2 xl:gap-3 items-center">
-                                    <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
-                                          <i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i>
-                                    </div>
-                                    <div class="feature-content vstack gap-1 xl:gap-2">
-                                        <h2 class="title h4 xl:h3 m-0">Software Services</h2>
-                                        <p class="desc fs-6 xl:fs-4">An all-in-one customer service platform that helps you balance everything your customers need to be happy.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div class="col-12 col-md-4">
-                        <div class="card shadow-lg border-0 mb-5 feature-card" 
-                             style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
-                            <div class="card-body text-center">
-                                <div class="feature-item vstack gap-2 xl:gap-3 items-center">
-                                    <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
-                                      <i class="icon-2 xl:icon-3 unicon-security text-secondary"></i>
-                                    </div>
-                                    <div class="feature-content vstack gap-1 xl:gap-2">
-                                        <h2 class="title h4 xl:h3 m-0">Data Protection</h2>
-                                        <p class="desc fs-6 xl:fs-4">Measure what matters with Untitled’s easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div> <!-- row end -->
-            </div>
+            </div> <!-- row -->
         </div>
     </div>
 </div>
+<!-- Hero End -->
+
+            <!-- Section start -->
+            <div id="uni_features" class="features section panel overflow-hidden pt-4 sm:pt-6 xl:pt-8">
+                <div class="section-outer panel">
+                    <div class="container max-w-6xl mx-auto"> <!-- Wider container -->
+                        <div class="section-inner panel">
+
+                            <div class="row justify-center g-4" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 600; delay: anime.stagger(150, {start: 500});">
+
+                                <!-- Card 1 -->
+                             <div class="col-12 col-md-4">
+                                <div class="card bg-gray-25 feature-card shadow-lg border-0 mb-5 rounded-3xl overflow-hidden transition-transform duration-500 hover:-translate-y-3 hover:shadow-2xl"
+                                    style="border-top: 4px solid #000000ff;">
+                                    <div class="card-body text-center p-5">
+                                        <div class="feature-item vstack gap-3 xl:gap-4 items-center">
+                                            <!-- Icon with solid black background -->
+                                            <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500"> <i class="icon-2 xl:icon-3 unicon-event-schedule text-secondary"></i> 
+                                        </div>
+
+                                            <!-- Content -->
+                                            <div class="feature-content vstack gap-2 xl:gap-3">
+                                                <h3 class="title font-bold text-gray-900">Solid Planning</h3>
+                                                <p class="desc fs-6 xl:fs-4 text-gray-600 leading-relaxed">
+                                                    Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                                <!-- Card 2 -->
+                                <div class="col-12 col-md-4">
+                                    <div class="card bg-gray-25 shadow-lg border-0 mb-5 feature-card rounded-3xl overflow-hidden transition-transform duration-500 hover:-translate-y-3 hover:shadow-2xl" 
+                                        style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
+                                        <div class="card-body text-center p-5">
+                                            <div class="feature-item vstack gap-3 xl:gap-4 items-center">
+                                                <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
+                                                    <i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i>
+                                                </div>
+                                                <div class="feature-content vstack gap-2 xl:gap-3">
+                                                    <h3 class="title font-bold text-gray-900">Software Services</h3>
+                                                    <p class="desc fs-6 xl:fs-4 text-gray-600 leading-relaxed">An all-in-one customer service platform that helps you balance everything your customers need to be happy.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Card 3 -->
+                                <div class="col-12 col-md-4">
+                                    <div class="card bg-gray-25 shadow-lg border-0 mb-5 feature-card rounded-3xl overflow-hidden transition-transform duration-500 hover:-translate-y-3 hover:shadow-2xl" 
+                                        style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
+                                        <div class="card-body text-center p-5">
+                                            <div class="feature-item vstack gap-3 xl:gap-4 items-center">
+                                                <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
+                                                    <i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i>
+                                                </div>
+                                                <div class="feature-content vstack gap-2 xl:gap-3">
+                                                    <h3 class="title font-bold text-gray-900">Digita Transforming</h3>
+                                                    <p class="desc fs-6 xl:fs-4 text-gray-600 leading-relaxed">Measure what matters with Untitled’s easy-to-use reports. You can filter, export, and drilldown on the data.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div> <!-- row end -->
+                        </div>
+                    </div>
+                </div>
+            </div>
 
 
             <!-- Section start -->
-            <div id="uni_about" class="about section panel overflow-hidden py-4 sm:py-6 xl:py-10">
+            <div id="uni_about" class=" about container section panel overflow-hidden py-4 sm:py-6 xl:py-10 bg-gray-25 " >
                 <div class="section-outer panel">
                     <div class="container max-w-2xl">
                         <div class="section-inner panel vstack gap-4 sm:gap-6 xl:gap-9">
                             <div class="section-header panel vstack items-center sm:items-start text-center sm:text-start m-auto sm:m-0 gap-2 xl:gap-3" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 500});">
                                 <div class="fs-6 xl:fs-4 px-3 xl:px-4 py-1 rounded bg-gray-25 border border-red-500"><span>About us</span></div>
-                                <h3 class="title h3 sm:h2 xl:display-6 m-0">
-                                    Globally Recruitment and <br class="d-none sm:d-block">
-                                    Consultation Solutions
-                                </h3>
+                                <h2 class="title h3 sm:h2 xl:display-6 m-0">
+                                  Your Gateway to Digital <br class="d-none sm:d-block">Transformation
+                                </h2>
                             </div>
                             <div class="section-content panel text-center">
                                 <div class="row child-cols-12 lg:child-cols-6 items-center g-4 sm:g-6" data-anime="onview: -100; targets: >*; translateX: [32, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 700});">
                                     <div class="order-2 lg:order-1">
                                         <div class="about-contnet panel">
+                                            <div class="about-item text-gray">
+                                                <h3>
+                                                     Founded in 2019, we are a Reputed software company powering digital transformation across industries.
+                                    Consultation Solutions
+                                                </h3>
+                                            </div>
                                             <div class="row child-cols-6 g-3 sm:gx-4 sm:gy-6 xl:gy-8">
                                                 <div>
                                                     <article class="about-item vstack items-center gap-narrow xl:gap-1">
-                                                       <h1 class="number h3 sm:h1 xl:display-5 ft-tertiary mb-narrow xl:mb-1" style="color:#ff0011;">
-                                                            100K +
+                                                       <h1 class="number" >
+                                                            100<span style="color:#ff0011;"> +</span>
                                                         </h1>
 
                                                         <h5 class="title h6 xl:h5 m-0">Projects completed</h5>
-                                                        <p class="desc fs-6 xl:fs-5 opacity-70">We’ve helped build over 400 amazing projects.</p>
+                                                        <p class="desc fs-6 xl:fs-5 opacity-70">We’ve helped build over 150 amazing projects.</p>
                                                     </article>
                                                 </div>
                                                 <div>
                                                     <article class="about-item vstack items-center gap-narrow xl:gap-1">
-                                                        <h1 class="number h3 sm:h1 xl:display-5 ft-tertiary mb-narrow xl:mb-1 " style="color:#ff0011;">98 %</h1>
+                                                        <h1 class="number">98<span style="color:#ff0011;">%</span></h1>
                                                         <h5 class="title h6 xl:h5 m-0">5-star reviews</h5>
                                                         <p class="desc fs-6 xl:fs-5 opacity-70">We’re proud of our 5-star rating with over 200 reviews.</p>
                                                     </article>
                                                 </div>
                                                 <div>
                                                     <article class="about-item vstack items-center gap-narrow xl:gap-1">
-                                                        <h1 class="number h3 sm:h1 xl:display-5 ft-tertiary mb-narrow xl:mb-1" style="color:#ff0011;">1K +</h1>
+                                                        <h1 class="number " >1K <span style="color:#ff0011;">+</span></h1>
                                                         <h5 class="title h6 xl:h5 m-0">Active business</h5>
                                                         <p class="desc fs-6 xl:fs-5 opacity-70">Our free unicore has been downloaded over 10k times.</p>
                                                     </article>
                                                 </div>
                                                 <div>
                                                     <article class="about-item vstack items-center gap-narrow xl:gap-1">
-                                                        <h1 class="number h3 sm:h1 xl:display-5 ft-tertiary mb-narrow xl:mb-1" style="color:#ff0011;">$ 16K</h1>
+                                                        <h1 class="number"><span style="color:#ff0011;">$</span> 16K</h1>
                                                         <h5 class="title h6 xl:h5 m-0">Return on investment</h5>
                                                         <p class="desc fs-6 xl:fs-5 opacity-70">Our customers have reported an average of ~600% ROI.</p>
                                                     </article>
@@ -199,7 +346,8 @@
 
             <!-- Section End -->
 
-           <div id="uni_brands" class="brands section panel overflow-hidden" style="background-color:#000; padding:2rem 0;">
+           <div id="uni_brands" class="brands container section panel overflow-hidden bg-gray-25" style=" 
+               background-size: cover; background-position: center; background-repeat: no-repeat;padding:4rem 0; margin-top:60px;">
                 <div class="container max-w-2xl">
                     <div class="brand-slider-wrapper" style="overflow:hidden; position:relative;">
                         <div class="brand-slider" style="
@@ -207,59 +355,56 @@
                             gap:2rem; 
                             animation: scroll-left 20s linear infinite;
                         ">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-09.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-10.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-11.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-12.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-13.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-14.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-15.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-16.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-17.svg" alt="" style="height:48px;">
-                            <!-- লোগো পুনরায় দেওয়া যাতে continuous scrolling হয় -->
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-09.svg" alt="" style="height:48px;">
-                            <img src="https://starplatethemes.com/php/innovar/assets/images/brands/brand-10.svg" alt="" style="height:48px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/AIMS.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/Anowar_Medical_Hall.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/Anwar cng filling station.png')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/Aponbhubon.png')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/arnab_it.png')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/Asian Pharmacy.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/asset_logo.png')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/Bikrampur potato Flakes.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/care_first_meds.png')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                           
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Section start -->
-            <div id="uni_services" class="services section panel overflow-hidden py-4 sm:py-6 xl:py-10">
+            <div id="uni_services" class="services section panel overflow-hidden py-4 sm:py-6 xl:py-10 ">
                 <div class="section-outer panel">
                     <div class="container max-w-2xl">
                         <div class="section-inner panel vstack gap-4 sm:gap-6 xl:gap-9">
-                            <div class="section-header panel vstack items-center sm:items-start text-center sm:text-start m-auto sm:m-0 gap-2 xl:gap-3" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 500});">
-                                <div class="fs-6 xl:fs-4 px-3 xl:px-4 py-1 rounded bg-gray-25"><span>Services</span></div>
-                                <h3 class="title h3 sm:h2 xl:display-6 m-0">Corporate Success <br class="d-none sm:d-block">Services Consulting</h3>
+                            <div class="d-flex">
+                                <div class="section-header panel vstack items-center sm:items-start text-center sm:text-start m-auto sm:m-0 gap-2 xl:gap-3" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 500});">
+                                    <div class="fs-6 xl:fs-4 px-3 xl:px-4 py-1 rounded bg-gray-25"><span>Services</span></div>
+                                    <h3 class="title h3 sm:h2 xl:display-6 m-0">Corporate Success <br class="d-none sm:d-block">Services Consulting</h3>
+                                </div>
+                                <div class="section-footer panel d-flex justify-center sm:justify-start" data-anime="onview: -100; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500;">
+                                    <a href="page-services.html" class="btn btn-text fs-4 xl:fs-3 gap-1 xl:gap-2 mt-1 text-primary" data-uc-cursor="md bg-white opacity-10">
+                                        <span>More services</span>
+                                        <i class="icon unicon-arrow-right"></i>
+                                    </a>
+                                </div>
                             </div>
                             <div class="section-content panel">
                                 <div class="row child-cols-12 sm:child-cols-6 lg:child-cols-3 g-2 lg:g-3 xl:g-4" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 700});">
                                     <div class="">
-                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-primary" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-100 text-white">
-                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-secondary shadow-sm">
-                                                    <i class="icon-3 unicon-scalpel-lasso"></i>
+                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
+                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50 ">
+                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
+                                                    <i class="icon-3 unicon-scalpel-lasso" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
                                                     <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Staffing Solution</h5>
                                                     <p class="desc fs-6 sm:fs-5 xl:fs-4">Empowering your team dynamics with precision talent matching. Our staffing solutions ensure the right fit.</p>
-                                                    <i class="icon-2 unicon-arrow-up-right mt-2"></i>
-                                                </div>
-                                            </div>
-                                            <a href="single-service.html" class="position-cover"></a>
-                                        </div>
-                                    </div>
-                                    <div class="lg:pt-6 xl:pt-8">
-                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-100">
-                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-secondary shadow-sm">
-                                                    <i class="icon-3 unicon-rocket"></i>
-                                                </div>
-                                                <div class="vstack justify-end gap-1 xl:gap-2 text-center">
-                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Strategic Planing</h5>
-                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Shaping the future with meticulous foresight. Our strategic planning paves the way for decisive action.</p>
-                                                    <i class="icon-2 unicon-arrow-up-right mt-2"></i>
+                                                    <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>
                                             <a href="single-service.html" class="position-cover"></a>
@@ -267,29 +412,44 @@
                                     </div>
                                     <div class="">
                                         <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-100">
-                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-secondary shadow-sm">
-                                                    <i class="icon-3 unicon-model-alt"></i>
+                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50">
+                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
+                                                    <i class="icon-3 unicon-rocket" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
-                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Hr Outsourcing</h5>
-                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Optimizing HR processes while you focus on core business. Trust our HR outsource for streamlined operations.</p>
-                                                    <i class="icon-2 unicon-arrow-up-right mt-2"></i>
+                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Strategic Planing</h5>
+                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Shaping the future with meticulous foresight. Our strategic planning paves the way for decisive action.</p>
+                                                    <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>
                                             <a href="single-service.html" class="position-cover"></a>
                                         </div>
                                     </div>
-                                    <div class="lg:pt-6 xl:pt-8">
+                                    <div class="">
                                         <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-100">
-                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-secondary shadow-sm">
-                                                    <i class="icon-3 unicon-model"></i>
+                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50">
+                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
+                                                    <i class="icon-3 unicon-model-alt" style="color:#ff000f;"></i>
+                                                </div>
+                                                <div class="vstack justify-end gap-1 xl:gap-2 text-center">
+                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Hr Outsourcing</h5>
+                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Optimizing HR processes while you focus on core business. Trust our HR outsource for streamlined operations.</p>
+                                                    <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
+                                                </div>
+                                            </div>
+                                            <a href="single-service.html" class="position-cover"></a>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
+                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50">
+                                                <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
+                                                    <i class="icon-3 unicon-model" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
                                                     <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Talent Acquisition</h5>
                                                     <p class="desc fs-6 sm:fs-5 xl:fs-4">Express delivery inno service effective logistics solution for delivery of small cargo delivery service.</p>
-                                                    <i class="icon-2 unicon-arrow-up-right mt-2"></i>
+                                                    <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>
                                             <a href="single-service.html" class="position-cover"></a>
@@ -297,12 +457,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="section-footer panel d-flex justify-center sm:justify-start" data-anime="onview: -100; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500;">
-                                <a href="page-services.html" class="btn btn-text fs-4 xl:fs-3 border-bottom gap-1 xl:gap-2 mt-1 text-primary" data-uc-cursor="md bg-white opacity-10">
-                                    <span>More detailed services</span>
-                                    <i class="icon unicon-arrow-right"></i>
-                                </a>
-                            </div>
+                           
                         </div>
                     </div>
                 </div>
