@@ -8,20 +8,34 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('frontend.index');
-});
 
+
+
+// Route::get('/', function () {
+//     return view('frontend.index');
+// });
+Route::get('/',[HomeController::class, 'index']);
 Route::get('/dashboard', function () {
     return view('index');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 
 //product
-
+        //frontend
  Route::get('/products', [ProductController::class, 'index'])->name('product.index');
+ 
+       //admin
+    Route::get('/show', [ProductController::class, 'list'])->name('products.list');
+    Route::get('/create', [ProductController::class, 'create'])->name('products.create');
+    Route::post('/store', [ProductController::class, 'store'])->name('products.store');
+    Route::get('/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
+    Route::put('/{id}', [ProductController::class, 'update'])->name('products.update');
+    Route::delete('/{id}', [ProductController::class, 'destroy'])->name('products.destroy');;
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -82,6 +96,11 @@ Route::post('/project', [ProjectController::class, 'store'])->name('projects.sto
 Route::get('/project/{id}/edit', [ProjectController::class, 'edit'])->name('projects.edit');  // Edit project
 Route::put('/project/{id}', [ProjectController::class, 'update'])->name('projects.update');  // Update project
 Route::delete('/project/{id}', [ProjectController::class, 'destroy'])->name('projects.destroy'); // Delete project
+
+
+//category
+
+Route::post('/category', [CategoryController::class, 'store'])->name('categories.store');
 
 
 });

@@ -43,33 +43,33 @@ public function store(Request $request)
     return redirect()->route('slider.list')->with('success', 'Sliders uploaded successfully!');
 }
 
-
-  public function update(Request $request, $id)
+public function update(Request $request, $id)
 {
     $request->validate([
-        'slider_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        'title' => 'nullable|string|max:255',
-        'description' => 'nullable|string',
+        'slider_image.*' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+        'title'         => 'nullable|string|max:255',
+        'description'   => 'nullable|string|max:500',
     ]);
 
     $slider = SlidersModel::findOrFail($id);
 
     $data = [
-        'title' => $request->title,
+        'title'       => $request->title,
         'description' => $request->description,
     ];
 
-    if ($request->hasFile('slider_image')) {
-        $name = time() . '_' . uniqid() . '.' . $request->file('slider_image')->getClientOriginalExtension();
-        $imagePath = $request->file('slider_image')->storeAs('public/images/room', $name);
-
-        // delete old image if exists
-        if ($slider->slider_image && file_exists(public_path('storage/' . $slider->slider_image))) {
-            unlink(public_path('storage/' . $slider->slider_image));
-        }
-
-        $data['slider_image'] = str_replace('public/', '', $imagePath);
+if ($request->hasFile('slider_image')) {
+    // delete old image
+    if ($slider->slider_image && file_exists(public_path('storage/' . $slider->slider_image))) {
+        unlink(public_path('storage/' . $slider->slider_image));
     }
+
+    $file = $request->file('slider_image');
+    $name = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+    $file->move(storage_path('app/public/images/slider'), $name);
+
+    $data['slider_image'] = 'images/slider/' . $name;
+}
 
     $slider->update($data);
 

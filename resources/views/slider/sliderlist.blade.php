@@ -106,4 +106,14 @@
         <!-- End Page-content -->
     </div>
 </main>
+<script>
+function confirmDelete(id) {
+    if (confirm("Are you sure you want to delete this slider?")) {
+        // Submit the hidden form
+        document.getElementById('deleteForm' + id).submit();
+    }
+}
+</script>
+
+
 @endsection

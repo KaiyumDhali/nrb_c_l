@@ -6,8 +6,8 @@
 <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Innovar</title>
-        <link rel="icon" type="image/png" href="https://starplatethemes.com/php/innovar/favicon.ico"/>
+        <title>NRB Software</title>
+        <link rel="icon" type="image/png" href="{{asset('assets/images/NRB logo2.png')}}"/>
         <meta name="description" content="Full-featured, professional-looking software, saas and startup website template.">
         <meta name="keywords" content="saas, saas template, site template, software, startup, digital product, html5, landing, marketing, bootstrap, uikit3, agency, ai, digital agency, it solutions, nodejs">
         <link rel="canonical" href="https://unistudio.co/html/Innovar">
@@ -32,7 +32,7 @@
         <meta name="twitter:image" content="../../../../unistudio.co/html/innovar/assets/images/common/seo-image.jpg">
 
         <link rel="canonical" href="https://unistudio.co/html/innovar/">
-<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+        <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 
        <!-- preload head styles -->
         <link rel="preload" href="{{ asset('assets1/css/unicons.min.css') }}" as="style">
@@ -122,7 +122,7 @@
 /* Default header: transparent with white text */
 .uc-header {
     /* background-color: transparent !important; */
-    background-color: white !important;
+    background-color: transparent !important;
     position: absolute;
     width: 100%;
     top: 0;
@@ -134,13 +134,13 @@
 
 /* Header er sob link white thakbe */
 .uc-header a {
-    color: black !important;
+    color: white !important;
     transition: color 0.3s ease;
 }
 
 /* Header links সব white */
 .uc-header a {
-    color: black !important;
+    color: white !important;
     transition: color 0.3s ease;
 }
 
@@ -448,65 +448,51 @@ window.addEventListener('scroll', function() {
                                     <li><a href="{{ url('/') }}" data-uc-cursor="md bg-white opacity-10" >Home</a></li>
                                     <!-- <li><a href="page-services.html" data-uc-cursor="md bg-white opacity-10">Services</a></li> -->
                                      <li>
-                                        <a href="#" data-uc-cursor="md bg-white opacity-10" >Services <span class="text-white hover:text-white" data-uc-navbar-parent-icon></span></a>
-                                        <div class=" c uc-navbar-dropdown ft-tertiary text-unset p-3 xl:p-5 fs-5 hide-scrollbar rounded-0" data-uc-drop=" offset: 0; boundary: !.uc-navbar; stretch: x; animation: uc-animation-slide-top-small; duration: 150;">
+                                        <a href="#" data-uc-cursor="md bg-white opacity-10">Services 
+                                            <span class="text-white hover:text-white" data-uc-navbar-parent-icon></span>
+                                        </a>
+                                        <div class="c uc-navbar-dropdown ft-tertiary text-unset p-3 xl:p-5 fs-5 hide-scrollbar rounded-0" 
+                                            data-uc-drop="offset: 0; boundary: !.uc-navbar; stretch: x; animation: uc-animation-slide-top-small; duration: 150;">
                                             <div class="row child-cols g-4" data-uc-grid>
                                                 <div>
                                                     <div class="row child-cols g-4" data-uc-grid>
-                                                        <div>
-                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1 ">Main Pages</li>
-                                                                <li><a href="index.html" data-uc-cursor="md bg-white opacity-10 ">Home 01</a></li>
-                                                               
-                                                                <li>
-                                                                    <a href="index-5.html" data-uc-cursor="md bg-white opacity-10">Home 05 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="index-6.html" data-uc-cursor="md bg-white opacity-10">Home 06 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="index-7.html" data-uc-cursor="md bg-white opacity-10">Home 07 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
-                                                                </li>
-            
-                                                            </ul>
-                                                        </div>
-                                                        <div>
-                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1">CMS Pages</li>
-                                                                <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Modern</a></li>
-                                                                <li><a href="blog-classic.html" data-uc-cursor="md bg-white opacity-10">Classic</a></li>
-                                                               
-                                                            </ul>
-                                                        </div>
-                                                        <div>
-                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1">Shop Pages</li>
-                                                                <li><a href="shop.html" data-uc-cursor="md bg-white opacity-10">Grid 4 cols</a></li>
-                                                                <li><a href="shop-3.html" data-uc-cursor="md bg-white opacity-10">Grid 3 cols</a></li>
-                                                               
-                                                            </ul>
-                                                        </div>
-                                                        <div>
-                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1">Other pages</li>
-                                                                <li><a href="sign-in.html" data-uc-cursor="md bg-white opacity-10">Sign in</a></li>
-                                                                <li><a href="sign-up.html" data-uc-cursor="md bg-white opacity-10">Sign up</a></li>
-                                                               
-                                                            </ul>
-                                                        </div>
+                                                        
+                                                        @foreach($categoriesWithServices as $cat)
+                                                            <div>
+                                                                <ul class="uc-nav uc-navbar-dropdown-nav">
+                                                                    <li class="uc-nav-header fs-4 mb-1">{{ $cat->name }}</li>
+                                                                    
+                                                                    @forelse($cat->services as $service)
+                                                                        <li>
+                                                                            <a href="" data-uc-cursor="md bg-white opacity-10">
+                                                                                {{ $service->title }}
+                                                                            </a>
+                                                                        </li>
+                                                                    @empty
+                                                                        <li><span class="text-muted">No services</span></li>
+                                                                    @endforelse
+                                                                </ul>
+                                                            </div>
+                                                        @endforeach
+
                                                     </div>
                                                 </div>
+
+                                                <!-- Right side banner (আপনার আগের মতোই থাকবে) -->
                                                 <div class="col-3">
                                                     <div class="panel w-100 overflow-hidden">
                                                         <div class="ratio ratio-3x4 overflow-hidden rounded">
                                                             <img src="../assets/images/common/menu-banner.jpg" alt="Let's build anything with Innovar!">
-                                                            <a class="position-cover" href="https://themeforest.net/user/unistudioco/portfolio" data-uc-cursor="md bg-white opacity-10" target="_blank"></a>
+                                                            <a class="position-cover" href="https://themeforest.net/user/unistudioco/portfolio" 
+                                                            data-uc-cursor="md bg-white opacity-10" target="_blank"></a>
                                                         </div>
                                                     </div>
                                                 </div>
+
                                             </div>
                                         </div>
                                     </li>
+
                                     <li><a href="{{route('product.index')}}" data-uc-cursor="md bg-white opacity-10">Products</a></li>
                                     <li><a href="page-case-study.html" data-uc-cursor="md bg-white opacity-10">Case Studies</a></li>
                                     <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Insights</a></li>

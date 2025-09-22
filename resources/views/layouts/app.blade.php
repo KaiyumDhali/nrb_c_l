@@ -540,8 +540,8 @@
                                     <span key="t-company">Our Product</span>
                                 </a>
                                 <ul class="sub-menu" aria-expanded="false">
-                                    <li><a href="{{route('projects.list')}}" key="t-default">Product List</a></li>
-                                    <li><a href="{{route('projects.index')}}" key="t-saas">Add Product</a></li>
+                                    <li><a href="{{route('products.list')}}" key="t-default">Product List</a></li>
+                                    <li><a href="{{route('products.create')}}" key="t-saas">Add Product</a></li>
                                     
                                 </ul>
                             </li>

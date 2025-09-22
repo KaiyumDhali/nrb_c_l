@@ -5,6 +5,36 @@
 
 
 <style>
+/* row flexbox না দিলে ও ঠিক হবে, শুধু card height fix করতে হবে */
+.section-content .services-item {
+    display: flex;
+    flex-direction: column;
+    /* এখানে min-height দিতে পারো, যা সব card-এর height নির্ধারণ করবে */
+    min-height: 350px; /* প্রয়োজনমতো adjust করো */
+}
+
+/* icon + title + description wrapper */
+.section-content .services-item > .vstack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* সব card content same top alignment */
+    height: 100%;
+}
+
+/* description niche নামবে না */
+.services-item .desc {
+    margin-top: 0; /* কোনো auto margin নেই */
+}
+.services-item {
+    display: flex;           /* CHANGE: make card flex column */
+    flex-direction: column;  /* CHANGE: vertical layout */
+    height: 100%;            /* CHANGE: all cards same height */
+}
+
+.services-item .vstack {
+    flex-grow: 0;            /* CHANGE: content top aligned, description niche fixed */
+}
+
 
 @keyframes scroll-left {
     0% {
@@ -123,6 +153,8 @@
   }
 }
 
+
+
 </style>
 
 
@@ -134,7 +166,7 @@
         <!-- Hero start -->
 <div id="hero_header" class="hero-header section panel overflow-hidden">
     <div class="section-outer panel hero-bg"
-        style="background-image: url('{{ asset('assets1/images/60371934355.png') }}'); 
+        style="background-image: url('{{ asset('storage/' . $sliders->slider_image) }}'); 
                background-size: cover; background-position: center; background-repeat: no-repeat;">
 
         <div class="section-inner panel container">
@@ -345,9 +377,9 @@
             </div>
 
             <!-- Section End -->
-
+            <div class="container" style="margin-top:60px;"><h3>Our Valueable Clients</h3></div>
            <div id="uni_brands" class="brands container section panel overflow-hidden bg-gray-25" style=" 
-               background-size: cover; background-position: center; background-repeat: no-repeat;padding:4rem 0; margin-top:60px;">
+               background-size: cover; background-position: center; background-repeat: no-repeat;padding:4rem 0; ">
                 <div class="container max-w-2xl">
                     <div class="brand-slider-wrapper" style="overflow:hidden; position:relative;">
                         <div class="brand-slider" style="
@@ -355,21 +387,21 @@
                             gap:2rem; 
                             animation: scroll-left 20s linear infinite;
                         ">
-                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/AIMS.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/Anowar_Medical_Hall.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/Anwar cng filling station.png')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/Aponbhubon.png')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/arnab_it.png')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/Asian Pharmacy.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/asset_logo.png')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/Bikrampur potato Flakes.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/care_first_meds.png')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
-                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:88px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/AIMS.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/Anowar_Medical_Hall.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/Anwar cng filling station.png')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/Aponbhubon.png')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/arnab_it.png')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/Asian Pharmacy.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/asset_logo.png')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/Bikrampur potato Flakes.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/care_first_meds.png')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:120px;">
+                            <img src="{{asset('assets1/images/clients/A.kader-logo.jpg')}}" alt="" style="height:120px;">
                            
                         </div>
                     </div>
@@ -396,14 +428,14 @@
                             <div class="section-content panel">
                                 <div class="row child-cols-12 sm:child-cols-6 lg:child-cols-3 g-2 lg:g-3 xl:g-4" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 700});">
                                     <div class="">
-                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50 ">
+                                        <div class="d-flex flex-column h-100 services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
+                                            <div class="flex-grow-0 vstack items-center text-center gap-3 xl:gap-4 h-50 ">
                                                 <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
                                                     <i class="icon-3 unicon-scalpel-lasso" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
-                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Staffing Solution</h5>
-                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Empowering your team dynamics with precision talent matching. Our staffing solutions ensure the right fit.</p>
+                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Software Soluation</h5>
+                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">We design secure, scalable, and user-friendly software tailored to your business needs driving efficiency, growth, and innovation.</p>
                                                     <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>
@@ -411,14 +443,14 @@
                                         </div>
                                     </div>
                                     <div class="">
-                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50">
+                                        <div class="d-flex flex-column h-100 services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
+                                            <div class="flex-grow-0 vstack items-center text-center gap-3 xl:gap-4 h-50">
                                                 <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
                                                     <i class="icon-3 unicon-rocket" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
-                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Strategic Planing</h5>
-                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Shaping the future with meticulous foresight. Our strategic planning paves the way for decisive action.</p>
+                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">IT Consulting</h5>
+                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">We provide expert guidance to help you choose the right technology, optimize IT infrastructure, and implement solutions that align with your business goals.</p>
                                                     <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>
@@ -426,14 +458,14 @@
                                         </div>
                                     </div>
                                     <div class="">
-                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50">
+                                        <div class="d-flex flex-column h-100 services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
+                                            <div class="flex-grow-0 vstack items-center text-center gap-3 xl:gap-4 h-50">
                                                 <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
                                                     <i class="icon-3 unicon-model-alt" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
-                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Hr Outsourcing</h5>
-                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Optimizing HR processes while you focus on core business. Trust our HR outsource for streamlined operations.</p>
+                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Digital Marketing</h5>
+                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">We help your brand grow online with targeted strategies in SEO, social media, and paid campaigns driving traffic, engagement, and conversions.</p>
                                                     <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>
@@ -441,14 +473,14 @@
                                         </div>
                                     </div>
                                     <div class="">
-                                        <div class="services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
-                                            <div class="vstack items-center text-center gap-3 xl:gap-4 h-50">
+                                        <div class="d-flex flex-column h-100 services-item panel px-3 py-4 lg:p-3 xl:p-4 rounded hover:text-white hover:bg-primary hover:-translate-y-1 duration-200 bg-gray-25" data-uc-cursor="lg text-white inverse-text" data-uc-cursor-text="Select">
+                                            <div class="flex-grow-0 vstack items-center text-center gap-3 xl:gap-4 h-50">
                                                 <div class="icon-box cstack w-64px h-64px rounded-circle text-primary bg-black shadow-sm">
                                                     <i class="icon-3 unicon-model" style="color:#ff000f;"></i>
                                                 </div>
                                                 <div class="vstack justify-end gap-1 xl:gap-2 text-center">
-                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Talent Acquisition</h5>
-                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">Express delivery inno service effective logistics solution for delivery of small cargo delivery service.</p>
+                                                    <h5 class="title h4 sm:h5 xl:h4 m-0 text-inherit">Domain & Hosting Services</h5>
+                                                    <p class="desc fs-6 sm:fs-5 xl:fs-4">We offer reliable domain registration and secure hosting solutions to keep your website fast, accessible, and always online.</p>
                                                     <i class="icon-2 unicon-arrow-up-right mt-2" style="color:#ff000f;"></i>
                                                 </div>
                                             </div>

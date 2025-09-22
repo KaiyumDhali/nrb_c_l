@@ -11,8 +11,9 @@ return new class extends Migration
      */
    public function up(): void
 {
-    Schema::create('services', function (Blueprint $table) {
+  Schema::create('services', function (Blueprint $table) {
         $table->id();
+        $table->foreignId('category_id')->nullable()->constrained('categories')->cascadeOnDelete();
         $table->string('title')->nullable();
         $table->text('description')->nullable();
         $table->text('othertext')->nullable();

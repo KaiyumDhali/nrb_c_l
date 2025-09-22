@@ -43,6 +43,26 @@
                                     <input type="text" class="form-control shadow-sm" name="title[]" placeholder="Enter service title">
                                 </div>
 
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bx bx-category"></i> Category
+                                    </label>
+                                    <div class="input-group">
+                                        <select class="form-select shadow-sm" name="category_id" id="categorySelect">
+                                            <option value="" disabled selected>Select Category</option>
+                                            @foreach($categories as $category)
+                                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        <button type="button" class="btn btn-outline-primary" id="addCategoryBtn">Add New</button>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden input for new category name -->
+                                <div class="col-md-6 mt-2" id="newCategoryDiv" style="display:none;">
+                                    <input type="text" class="form-control shadow-sm" name="new_category" placeholder="Enter new category name">
+                                </div>
+
                                 <div class="col-12">
                                     <label class="form-label fw-semibold">
                                         <i class="bx bx-detail"></i> Service Description
@@ -75,5 +95,11 @@
 </div>
 
 </main><!-- SweetAlert2 CDN --><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><!-- SweetAlert2 Script --><script> function confirmDelete(serviceId) { Swal.fire({ title: 'Are you sure?', text: "This service will be permanently deleted!", icon: 'warning', showCancelButton: true, confirmButtonColor: '#198754', cancelButtonColor: '#d33', confirmButtonText: 'Yes, delete it!' }).then((result) => { if (result.isConfirmed) { document.getElementById('deleteForm' + serviceId).submit(); } }); } </script>
+<script>
+document.getElementById('addCategoryBtn').addEventListener('click', function() {
+    const div = document.getElementById('newCategoryDiv');
+    div.style.display = div.style.display === 'none' ? 'block' : 'none';
+});
+</script>
 
 @endsection

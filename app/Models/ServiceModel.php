@@ -7,14 +7,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ServiceModel extends Model
 {
-    use HasFactory;
+    protected $table = 'services';
+    protected $fillable = ['category_id','title','description','othertext','image'];
 
-    protected $table = 'services'; // টেবিলের নাম services
-
-    protected $fillable = [
-        'title',
-        'description',
-        'othertext',
-        'image',
-    ];
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }
+

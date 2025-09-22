@@ -61,6 +61,27 @@
                                         <input type="text" class="form-control shadow-sm" name="title" value="{{ $service->title }}" placeholder="Enter service title">
                                     </div>
 
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            <i class="bx bx-category"></i> Service Category
+                                        </label>
+                                        <div class="d-flex gap-2">
+                                            <select name="category_id" class="form-control shadow-sm">
+                                                <option value="">-- Select Category --</option>
+                                                @foreach($categories as $category)
+                                                    <option value="{{ $category->id }}" 
+                                                        {{ $service->category_id == $category->id ? 'selected' : '' }}>
+                                                        {{ $category->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <!-- New Category Button (modal খুলবে) -->
+                                            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                                                <i class="bx bx-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
                                     <div class="col-12">
                                         <label class="form-label fw-semibold">
                                             <i class="bx bx-detail"></i> Service Description
@@ -85,6 +106,8 @@
                                         </button>
                                     </div>
                                 </div>
+
+                                
                             </form>
 
                         </div>
@@ -93,6 +116,31 @@
             </div>
         </div>
     </div>
+    <!-- Add Category Modal -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form action="{{ route('categories.store') }}" method="POST">
+        @csrf
+        <div class="modal-header">
+          <h5 class="modal-title" id="addCategoryModalLabel">Add New Category</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Category Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter category name" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 </main>
 
 @endsection
