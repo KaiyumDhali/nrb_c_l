@@ -7,12 +7,25 @@ use App\Models\AboutModel; // Make sure you have AboutModel
 
 class AboutController extends Controller
 {
+    public function frontendaboutindex(){
+        return view('frontend.about.index');
+    }
     public function index()
     {
         $abouts = AboutModel::all();
         return view('about.add', compact('abouts')); 
     }
 
+
+        public function apiindex()
+    {
+          $abouts = AboutModel::all();
+    return response()->json([
+        'status' => 'success',
+        'data' => $abouts
+    ]);
+    }
+    
     public function aboutList()
     {
         $abouts = AboutModel::all();

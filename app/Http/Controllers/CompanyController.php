@@ -12,7 +12,14 @@ class CompanyController extends Controller
         $companies = CompanyModel::all();
         return view('company.companylist', compact('companies'));
     }
-
+   public function apiIndex()
+    {
+        $companies = CompanyModel::all();
+        return response()->json([
+            'status' => 'success',
+            'data' => $companies
+        ]);
+    }
     public function create()
     {
         return view('company.company_create');
@@ -45,15 +52,15 @@ class CompanyController extends Controller
         if ($request->hasFile('left_logo')) {
             $file = $request->file('left_logo');
             $filename = time().'_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads'), $filename);
-            $company->left_logo = $filename;
+            $file->move(storage_path('app/public/images/companies'), $filename);
+            $company->left_logo ='images/companies/' . $filename;
         }
 
         if ($request->hasFile('small_logo')) {
             $file = $request->file('small_logo');
             $filename = time().'_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads'), $filename);
-            $company->small_logo = $filename;
+            $file->move(storage_path('app/public/images/companies'), $filename);
+            $company->small_logo  ='images/companies/' . $filename;
         }
 
         $company->save();
@@ -86,18 +93,19 @@ class CompanyController extends Controller
         $company->status = $request->status;
 
         // handle file uploads if new files uploaded
-        if ($request->hasFile('left_logo')) {
+
+               if ($request->hasFile('left_logo')) {
             $file = $request->file('left_logo');
             $filename = time().'_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads'), $filename);
-            $company->left_logo = $filename;
+            $file->move(storage_path('app/public/images/companies'), $filename);
+            $company->left_logo ='images/companies/' . $filename;
         }
 
-        if ($request->hasFile('small_logo')) {
+         if ($request->hasFile('small_logo')) {
             $file = $request->file('small_logo');
             $filename = time().'_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads'), $filename);
-            $company->small_logo = $filename;
+            $file->move(storage_path('app/public/images/companies'), $filename);
+            $company->small_logo  ='images/companies/' . $filename;
         }
 
         $company->save();

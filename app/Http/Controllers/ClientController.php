@@ -13,6 +13,14 @@ class ClientController extends Controller
         return view('ourclient.add', compact('clients')); 
     }
 
+        public function apiindex()
+    {
+         $clients = ClientsModel::all();
+    return response()->json([
+        'status' => 'success',
+        'data' => $clients
+    ]);
+    }
     public function clientList()
     {
         $clients = ClientsModel::all();

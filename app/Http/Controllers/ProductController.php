@@ -12,15 +12,34 @@ class ProductController extends Controller
 {
 
      //admin
-         public function index(Request $request)
-    {
-        // Simple filter example (latest first)
-        $products = ProductModel::with('category', 'features')
-                        ->orderBy('created_at', 'desc')
-                        ->paginate(12); // 12 per page
+     public function index(Request $request)
+{
+    $query = ProductModel::with('category', 'features');
 
-        return view('frontend.product.index', compact('products'));
+    // Category filter
+    if ($request->category_id) {
+        $query->where('category_id', $request->category_id);
     }
+
+    $products = $query->orderBy('created_at', 'desc')->paginate(12);
+
+    // সব category নিয়ে আসবো dropdown এর জন্য
+    $categories = ProductCategory::all();
+
+    return view('frontend.product.index', compact('products', 'categories'));
+}
+
+    public function apiindex()
+{
+    $products = \App\Models\ProductModel::with(['category', 'features'])
+        ->orderBy('id', 'desc')
+        ->get();
+
+    return response()->json([
+        'success' => true,
+        'data' => $products
+    ]);
+}
 
     public function list()
     {
@@ -34,49 +53,66 @@ class ProductController extends Controller
         return view('product.add', compact('categories'));
     }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
-            'description' => 'nullable|string',
-            'status' => 'required|in:0,1',
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-            'feature' => 'nullable|array'
+   public function store(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'category_id' => 'nullable|exists:product_categories,id',
+        'new_categorys' => 'nullable|string|max:255',
+        'description' => 'nullable|string',
+        'status' => 'required|in:0,1',
+        'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+        'features' => 'nullable|array'
+    ]);
+
+    //dd($request);
+    // ✅ Handle Category (existing or new)
+    $categoryId = $request->category_id;
+
+    if (!$categoryId && $request->filled('new_categorys')) {
+        // নতুন Category create করবো
+        $newCategory = \App\Models\ProductCategory::create([
+            'name' => $request->new_categorys
         ]);
 
-         // Handle images
-        $imagePaths = [];
-        if($request->hasFile('images')) {
-            foreach($request->file('images') as $file) {
-                $name = time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
-                $file->move(storage_path('app/public/images/products'), $name);
-                $imagePaths[] = 'images/products/'.$name;
-            }
-        }
-
-        $product = ProductModel::create([
-            'name' => $request->name,
-            'category_id' => $request->category_id,
-            'description' => $request->description,
-            'status' => $request->status,
-            'images' => implode(',', $imagePaths),
-        ]);
-
-         // Handle features
-        if($request->features) {
-            foreach($request->features as $feature) {
-                if($feature) {
-                    ProductFeature::create([
-                        'product_id' => $product->id,
-                        'feature' => $feature
-                    ]);
-                }
-            }
-        }
-
-        return redirect()->route('products.list')->with('success', 'Product added successfully.');
+        $categoryId = $newCategory->id;
     }
+
+    // ✅ Handle images
+    $imagePaths = [];
+    if ($request->hasFile('images')) {
+        foreach ($request->file('images') as $file) {
+            $name = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(storage_path('app/public/images/products'), $name);
+            $imagePaths[] = 'images/products/' . $name;
+        }
+    }
+
+    // ✅ Create Product
+    $product = \App\Models\ProductModel::create([
+        'name'        => $request->name,
+        'category_id' => $categoryId,
+        'description' => $request->description,
+        'status'      => $request->status,
+        'images'      => implode(',', $imagePaths),
+    ]);
+
+    // ✅ Handle Features
+    if ($request->features) {
+        foreach ($request->features as $feature) {
+            if ($feature) {
+                \App\Models\ProductFeature::create([
+                    'product_id' => $product->id,
+                    'feature'    => $feature
+                ]);
+            }
+        }
+    }
+
+    return redirect()->route('products.list')
+        ->with('success', 'Product added successfully.');
+}
+
 
     public function edit($id)
     {

@@ -154,6 +154,13 @@
 }
 
 
+.background-overlay {
+background: rgba(255, 248, 248, 0.95);
+
+
+}
+
+
 
 </style>
 
@@ -161,13 +168,15 @@
 @section('content')
         
         <!-- Wrapper start -->
-        <div id="wrapper" class="wrap">
+        <div id="wrapper" class="wrap ">
 
         <!-- Hero start -->
 <div id="hero_header" class="hero-header section panel overflow-hidden">
-    <div class="section-outer panel hero-bg"
-        style="background-image: url('{{ asset('storage/' . $sliders->slider_image) }}'); 
-               background-size: cover; background-position: center; background-repeat: no-repeat;">
+   @if($sliders)
+<div class="section-outer panel hero-bg"
+     style="background-image: url('{{ asset('storage/' . $sliders->slider_image) }}'); 
+            background-size: cover; background-position: center; background-repeat: no-repeat;">
+@endif
 
         <div class="section-inner panel container">
             <div class="row align-items-center g-4 py-5">
@@ -232,74 +241,45 @@
 <!-- Hero End -->
 
             <!-- Section start -->
-            <div id="uni_features" class="features section panel overflow-hidden pt-4 sm:pt-6 xl:pt-8">
+          <div id="uni_features" class="features section panel overflow-hidden pt-4 sm:pt-6 xl:pt-8">
                 <div class="section-outer panel">
-                    <div class="container max-w-6xl mx-auto"> <!-- Wider container -->
+                    <div class="container max-w-xl">
                         <div class="section-inner panel">
-
-                            <div class="row justify-center g-4" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 600; delay: anime.stagger(150, {start: 500});">
-
-                                <!-- Card 1 -->
-                             <div class="col-12 col-md-4">
-                                <div class="card bg-gray-25 feature-card shadow-lg border-0 mb-5 rounded-3xl overflow-hidden transition-transform duration-500 hover:-translate-y-3 hover:shadow-2xl"
-                                    style="border-top: 4px solid #000000ff;">
-                                    <div class="card-body text-center p-5">
-                                        <div class="feature-item vstack gap-3 xl:gap-4 items-center">
-                                            <!-- Icon with solid black background -->
-                                            <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500"> <i class="icon-2 xl:icon-3 unicon-event-schedule text-secondary"></i> 
+                            <div class="row child-cols-12 sm:child-cols-6 lg:child-cols-4 justify-center g-4" data-anime="onview: -100; targets: >*; translateY: [48, 0]; opacity: [0, 1]; easing: easeOutCubic; duration: 500; delay: anime.stagger(100, {start: 700});">
+                                <div>
+                                    <div class="feature-item vstack gap-2 xl:gap-3 items-center text-center">
+                                        <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-primary">
+                                            <i class="icon-2 xl:icon-3 unicon-event-schedule text-secondary"></i>
                                         </div>
-
-                                            <!-- Content -->
-                                            <div class="feature-content vstack gap-2 xl:gap-3">
-                                                <h3 class="title font-bold text-gray-900">Solid Planning</h3>
-                                                <p class="desc fs-6 xl:fs-4 text-gray-600 leading-relaxed">
-                                                    Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.
-                                                </p>
-                                            </div>
+                                        <div class="feature-content vstack gap-1 xl:gap-2">
+                                            <h2 class="title h4 xl:h3 m-0">Solid Planing</h2>
+                                            <p class="desc fs-6 xl:fs-4">Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="feature-item vstack gap-2 xl:gap-3 items-center text-center">
+                                        <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-primary">
+                                            <i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i>
+                                        </div>
+                                        <div class="feature-content vstack gap-1 xl:gap-2">
+                                            <h2 class="title h4 xl:h3 m-0">Software Services</h2>
+                                            <p class="desc fs-6 xl:fs-4">An all-in-one customer service platform that helps you balance everything your customers need to be happy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="feature-item vstack gap-2 xl:gap-3 items-center text-center">
+                                        <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-primary">
+                                            <i class="icon-2 xl:icon-3 unicon-security text-secondary"></i>
+                                        </div>
+                                        <div class="feature-content vstack gap-1 xl:gap-2">
+                                            <h2 class="title h4 xl:h3 m-0">Data Protection</h2>
+                                            <p class="desc fs-6 xl:fs-4">Measure what matters with Untitled’s easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
-
-                                <!-- Card 2 -->
-                                <div class="col-12 col-md-4">
-                                    <div class="card bg-gray-25 shadow-lg border-0 mb-5 feature-card rounded-3xl overflow-hidden transition-transform duration-500 hover:-translate-y-3 hover:shadow-2xl" 
-                                        style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
-                                        <div class="card-body text-center p-5">
-                                            <div class="feature-item vstack gap-3 xl:gap-4 items-center">
-                                                <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
-                                                    <i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i>
-                                                </div>
-                                                <div class="feature-content vstack gap-2 xl:gap-3">
-                                                    <h3 class="title font-bold text-gray-900">Software Services</h3>
-                                                    <p class="desc fs-6 xl:fs-4 text-gray-600 leading-relaxed">An all-in-one customer service platform that helps you balance everything your customers need to be happy.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Card 3 -->
-                                <div class="col-12 col-md-4">
-                                    <div class="card bg-gray-25 shadow-lg border-0 mb-5 feature-card rounded-3xl overflow-hidden transition-transform duration-500 hover:-translate-y-3 hover:shadow-2xl" 
-                                        style="border-top: 4px solid #000000ff; transition: transform 0.4s, box-shadow 0.4s;">
-                                        <div class="card-body text-center p-5">
-                                            <div class="feature-item vstack gap-3 xl:gap-4 items-center">
-                                                <div class="icon-box cstack w-56px h-56px xl:w-64px xl:h-64px rounded-circle bg-black hover:bg-black transition-colors duration-500">
-                                                    <i class="icon-2 xl:icon-3 unicon-container-software text-secondary"></i>
-                                                </div>
-                                                <div class="feature-content vstack gap-2 xl:gap-3">
-                                                    <h3 class="title font-bold text-gray-900">Digita Transforming</h3>
-                                                    <p class="desc fs-6 xl:fs-4 text-gray-600 leading-relaxed">Measure what matters with Untitled’s easy-to-use reports. You can filter, export, and drilldown on the data.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                            </div> <!-- row end -->
                         </div>
                     </div>
                 </div>
@@ -307,7 +287,7 @@
 
 
             <!-- Section start -->
-            <div id="uni_about" class=" about container section panel overflow-hidden py-4 sm:py-6 xl:py-10 bg-gray-25 " >
+            <div id="uni_about" class=" about container section panel overflow-hidden py-4 sm:py-6 xl:py-10  " >
                 <div class="section-outer panel">
                     <div class="container max-w-2xl">
                         <div class="section-inner panel vstack gap-4 sm:gap-6 xl:gap-9">
@@ -378,7 +358,7 @@
 
             <!-- Section End -->
             <div class="container" style="margin-top:60px;"><h3>Our Valueable Clients</h3></div>
-           <div id="uni_brands" class="brands container section panel overflow-hidden bg-gray-25" style=" 
+           <div id="uni_brands" class="brands container section panel overflow-hidden" style=" 
                background-size: cover; background-position: center; background-repeat: no-repeat;padding:4rem 0; ">
                 <div class="container max-w-2xl">
                     <div class="brand-slider-wrapper" style="overflow:hidden; position:relative;">

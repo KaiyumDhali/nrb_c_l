@@ -12,7 +12,15 @@ class SliderController extends Controller
         $sliders = SlidersModel::all();
         return view('slider.add', compact('sliders'));
     }
-    public function sliderlist()
+    public function apiindex()
+    {
+         $sliders = SlidersModel::all();
+    return response()->json([
+        'status' => 'success',
+        'data' => $sliders
+    ]);
+    }
+      public function sliderlist()
     {
         $sliders = SlidersModel::all();
         return view('slider.sliderlist', compact('sliders'));

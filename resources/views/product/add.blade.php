@@ -57,21 +57,22 @@
                                     </div>
 
                                     <!-- Product Category -->
-                                    <div class="col-md-6">
-                                        <label class="form-label fw-semibold">
-                                            <i class="bx bx-category"></i> Product Category
-                                        </label>
-                                        <div class="input-group">
-                                            <select class="form-select shadow-sm" name="category_id" id="categorySelect">
-                                                <option value="">-- Select Category --</option>
-                                                @foreach($categories as $category)
-                                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            <button type="button" class="btn btn-outline-success" onclick="toggleCategoryInput()">+ New</button>
-                                        </div>
-                                        <input type="text" class="form-control shadow-sm mt-2 d-none" id="newCategoryInput" name="new_category" placeholder="Enter new category name">
+                               <div class="col-md-6">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bx bx-category"></i> Product Category
+                                    </label>
+                                    <div class="input-group">
+                                        <select class="form-select shadow-sm" name="category_id" id="categorySelect">
+                                            <option value="">-- Select Category --</option>
+                                            @foreach($categories as $category)
+                                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        <button type="button" class="btn btn-outline-success" onclick="toggleCategoryInput()">+ New</button>
                                     </div>
+                                    <input type="text" class="form-control shadow-sm mt-2 d-none" id="newCategoryInput" name="new_categorys" placeholder="Enter new category name">
+                                </div>
+
                                     <div class="col-md-6">
                                         <label class="form-label fw-semibold">
                                             <i class="bx bx-category"></i> Product status
@@ -83,7 +84,6 @@
                                                     <option  value="0">Deactive</option>
                                             </select>
                                         </div>
-                                        <input type="text" class="form-control shadow-sm mt-2 d-none" id="newCategoryInput" name="new_category" placeholder="Enter new category name">
                                     </div>
 
                                     <!-- Product Description -->
@@ -130,7 +130,18 @@
 
 <!-- Scripts -->
 <script>
-    // Feature add
+    function toggleCategoryInput() {
+        const input = document.getElementById('newCategoryInput');
+        const select = document.getElementById('categorySelect');
+
+        input.classList.toggle('d-none');
+
+        // যদি নতুন ক্যাটাগরি ইনপুট খোলা হয় তবে dropdown সিলেকশন সরিয়ে দিন
+        if (!input.classList.contains('d-none')) {
+            select.value = '';
+        }
+    }
+
     function addFeature() {
         const wrapper = document.getElementById('featuresWrapper');
         const div = document.createElement('div');
@@ -141,12 +152,7 @@
         `;
         wrapper.appendChild(div);
     }
-
-    // Toggle category input
-    function toggleCategoryInput() {
-        const input = document.getElementById('newCategoryInput');
-        input.classList.toggle('d-none');
-    }
 </script>
+
 
 @endsection

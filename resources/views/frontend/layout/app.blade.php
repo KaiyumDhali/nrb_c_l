@@ -116,12 +116,8 @@
 
 
 
-
-
-
-/* Default header: transparent with white text */
+/* Default header: transparent */
 .uc-header {
-    /* background-color: transparent !important; */
     background-color: transparent !important;
     position: absolute;
     width: 100%;
@@ -131,54 +127,61 @@
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-
-/* Header er sob link white thakbe */
+/* Default links white */
 .uc-header a {
     color: white !important;
     transition: color 0.3s ease;
 }
 
-/* Header links সব white */
-.uc-header a {
-    color: white !important;
-    transition: color 0.3s ease;
-}
-
-/* Dropdown এর ভিতরের link সবসময় black হবে */
+/* Dropdown সবসময় black */
 .uc-header .uc-navbar-dropdown a {
     color: black !important;
 }
-
-/* Dropdown hover color চাইলে */
 .uc-header .uc-navbar-dropdown a:hover {
-    color: #007bff !important; /* blue hover */
+    color: #ff0000ff !important;
 }
 
-
-/* Scrolled state: black text + background */
+/* Scrolled state: background black + links white */
 .uc-header.scrolled {
-    background-color: white !important; /* header bg after scroll */
+    background-color: black !important;
 }
 
 .uc-header.scrolled a {
-    color: black !important; /* link color after scroll */
+    color: white !important;
 }
-.uc-navbar-dropdown{
-    
+/* Default: transparent + white links */
+.uc-header {
+    background-color: transparent !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
+.uc-header a {
+    color: white !important;
+}
+
+/* Scroll হলে sticky class add হয় */
+.uc-navbar-sticky {
+    background-color: #650001 !important; /* এখন কাজ করবে */
+}
+.uc-navbar-sticky a {
+    color: white !important;
+}
+
 </style>
 
 <script>
-// Detect scroll and toggle 'scrolled' class
-window.addEventListener('scroll', function() {
-    const header = document.querySelector('.uc-header');
-    if (window.scrollY > 50) { // start changing after 50px scroll
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
+document.addEventListener("DOMContentLoaded", function () {
+    const header = document.querySelector(".uc-header");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
+    });
 });
 </script>
+
 
     </head>
     <body class="uni-body panel bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-200 overflow-x-hidden">
@@ -431,14 +434,14 @@ window.addEventListener('scroll', function() {
         </div> -->
 
         <!-- Header start -->
-        <header class="uc-header uc-navbar-sticky-wrap z-999 ft-tertiary" data-uc-sticky="start: 170;  animation: uc-animation-slide-top; sel-target: .uc-navbar-container; cls-active: uc-navbar-sticky; cls-inactive: uc-navbar-transparent; end: ! *;">
+        <header class="uc-header uc-navbar-sticky-wrap z-999 ft-tertiary" data-uc-sticky="start: 170;   sel-target: .uc-navbar-container; cls-active: uc-navbar-sticky; cls-inactive: uc-navbar-transparent; end: ! *;">
             <nav class="uc-navbar-container ft-tertiary z-1" data-anime="translateY: [-40, 0]; opacity: [0, 1]; easing: easeOutExpo; duration: 750; delay: 0;">
                 <div class="uc-center-navbar panel z-2">
                     <div class="container max-w-2xl">
                         <div class="uc-navbar min-h-72px lg:min-h-100px text-gray-900" data-uc-navbar=" animation: uc-animation-slide-top-small; duration: 150;">
                             <div class="uc-navbar-left">
                                 <div class="uc-logo">
-                                    <a href="index.html">
+                                    <a href="{{ url('/') }}">
                                         <img class="w-128px xl:w-150px" src="{{asset('assets1/images/NRB logo2.png')}}" style="height:70px;"alt="NRB SOFTWARE">
                                     </a>
                                 </div>
@@ -492,12 +495,7 @@ window.addEventListener('scroll', function() {
                                             </div>
                                         </div>
                                     </li>
-
-                                    <li><a href="{{route('product.index')}}" data-uc-cursor="md bg-white opacity-10">Products</a></li>
-                                    <li><a href="page-case-study.html" data-uc-cursor="md bg-white opacity-10">Case Studies</a></li>
-                                    <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Insights</a></li>
-                                    <li><a href="page-about.html" data-uc-cursor="md bg-white opacity-10">About</a></li>
-                                    <li>
+                                     <li>
                                         <a href="#" data-uc-cursor="md bg-white opacity-10" >Resources <span class="text-white hover:text-white" data-uc-navbar-parent-icon></span></a>
                                         <div class=" c uc-navbar-dropdown ft-tertiary text-unset p-3 xl:p-5 fs-5 hide-scrollbar rounded-0" data-uc-drop=" offset: 0; boundary: !.uc-navbar; stretch: x; animation: uc-animation-slide-top-small; duration: 150;">
                                             <div class="row child-cols g-4" data-uc-grid>
@@ -505,57 +503,21 @@ window.addEventListener('scroll', function() {
                                                     <div class="row child-cols g-4" data-uc-grid>
                                                         <div>
                                                             <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1 ">Main Pages</li>
-                                                                <li><a href="index.html" data-uc-cursor="md bg-white opacity-10 ">Home 01</a></li>
-                                                                <li><a href="index-2.html" data-uc-cursor="md bg-white opacity-10">Home 02</a></li>
-                                                                <li><a href="index-3.html" data-uc-cursor="md bg-white opacity-10">Home 03</a></li>
-                                                                <li><a href="index-4.html" data-uc-cursor="md bg-white opacity-10">Home 04</a></li>
-                                                                <li>
-                                                                    <a href="index-5.html" data-uc-cursor="md bg-white opacity-10">Home 05 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="index-6.html" data-uc-cursor="md bg-white opacity-10">Home 06 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="index-7.html" data-uc-cursor="md bg-white opacity-10">Home 07 <span class="fw-bold bg-primary text-secondary fs-8 ms-1 px-1 rounded">New</span></a>
-                                                                </li>
+                                                                <li class="uc-nav-header fs-4 mb-1 ">Inside NRB Software</li>
+                                                                <li><a href="page-about.html" data-uc-cursor="md bg-white opacity-10">About Us</a></li>
+                                                                <li><a href="index-3.html" data-uc-cursor="md bg-white opacity-10">Carear</a></li>
+                                                                <li><a href="{{route('case.index')}}" data-uc-cursor="md bg-white opacity-10">Case Studies</a></li>
                                                                 <li><a href="page-services.html" data-uc-cursor="md bg-white opacity-10">Services</a></li>
-                                                                <li><a href="page-about.html" data-uc-cursor="md bg-white opacity-10">About</a></li>
                                                                 <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Blog</a></li>
                                                                 <li><a href="page-pricing.html" data-uc-cursor="md bg-white opacity-10">Pricing</a></li>
                                                                 <li><a href="page-contact.html" data-uc-cursor="md bg-white opacity-10">Contact</a></li>
-                                                                <li><a href="page-contact-2.html" data-uc-cursor="md bg-white opacity-10">Contact v2</a></li>
+                                                               
                                                             </ul>
                                                         </div>
+                                                 
                                                         <div>
                                                             <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1">CMS Pages</li>
-                                                                <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Modern</a></li>
-                                                                <li><a href="blog-classic.html" data-uc-cursor="md bg-white opacity-10">Classic</a></li>
-                                                                <li><a href="blog-2cols.html" data-uc-cursor="md bg-white opacity-10">Grid 2 cols</a></li>
-                                                                <li><a href="blog-3cols.html" data-uc-cursor="md bg-white opacity-10">Grid 3 cols</a></li>
-                                                                <li><a href="blog-4cols.html" data-uc-cursor="md bg-white opacity-10">Grid 4 cols</a></li>
-                                                                <li><a href="blog-category.html" data-uc-cursor="md bg-white opacity-10">Category</a></li>
-                                                                <li><a href="blog-author.html" data-uc-cursor="md bg-white opacity-10">Author</a></li>
-                                                                <li><a href="blog-detail.html" data-uc-cursor="md bg-white opacity-10">Blog single</a></li>
-                                                                <li><a href="blog-detail-2.html" data-uc-cursor="md bg-white opacity-10">Blog single v2</a></li>
-                                                                <li><a href="blog-detail-3.html" data-uc-cursor="md bg-white opacity-10">Blog single v3</a></li>
-                                                            </ul>
-                                                        </div>
-                                                        <div>
-                                                            <ul class="uc-nav uc-navbar-dropdown-nav">
-                                                                <li class="uc-nav-header fs-4 mb-1">Shop Pages</li>
-                                                                <li><a href="shop.html" data-uc-cursor="md bg-white opacity-10">Grid 4 cols</a></li>
-                                                                <li><a href="shop-3.html" data-uc-cursor="md bg-white opacity-10">Grid 3 cols</a></li>
-                                                                <li><a href="shop-2.html" data-uc-cursor="md bg-white opacity-10">Grid 2 cols</a></li>
-                                                                <li><a href="shop-sidebar.html" data-uc-cursor="md bg-white opacity-10">Shop with sidebar</a></li>
-                                                                <li><a href="shop-product-detail.html" data-uc-cursor="md bg-white opacity-10">Product detail</a></li>
-                                                                <li><a href="shop-product-detail-2.html" data-uc-cursor="md bg-white opacity-10">Product detail v2</a></li>
-                                                                <li><a href="shop-cart.html" data-uc-cursor="md bg-white opacity-10">Cart</a></li>
-                                                                <li><a href="shop-cart-2.html" data-uc-cursor="md bg-white opacity-10">Cart v2</a></li>
-                                                                <li><a href="shop-checkout.html" data-uc-cursor="md bg-white opacity-10">Checkout</a></li>
-                                                                <li><a href="shop-checkout-2.html" data-uc-cursor="md bg-white opacity-10">Checkout v2</a></li>
-                                                                <li><a href="shop-order.html" data-uc-cursor="md bg-white opacity-10">Order confirmation</a></li>
+                                                               
                                                             </ul>
                                                         </div>
                                                         <div>
@@ -584,6 +546,11 @@ window.addEventListener('scroll', function() {
                                             </div>
                                         </div>
                                     </li>
+                                    <li><a href="{{route('product.index')}}" data-uc-cursor="md bg-white opacity-10">Products</a></li>
+                                    <li><a href="{{route('case.index')}}" data-uc-cursor="md bg-white opacity-10">Case Studies</a></li>
+                                    <li><a href="page-blog.html" data-uc-cursor="md bg-white opacity-10">Carear</a></li>
+                                    <li><a href="{{route('frontendaboutindex')}}" data-uc-cursor="md bg-white opacity-10">About</a></li>
+                                    <li><a href="{{route('frontendcontactindex')}}" data-uc-cursor="md bg-white opacity-10">Contact</a></li>
                                 </ul>
                             </div>
                             <div class="uc-navbar-right">

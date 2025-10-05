@@ -10,15 +10,29 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CasestudyController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GalleryController;
 
 
 
 
-// Route::get('/', function () {
-//     return view('frontend.index');
-// });
-Route::get('/',[HomeController::class, 'index']);
+Route::get('/', function () {
+    return redirect()->route('dashboard');
+});
+
+// Route::get('/',[HomeController::class, 'index']);
+
+//about frontend
+Route::get('/about-frontend',[AboutController::class, 'frontendaboutindex'])->name('frontendaboutindex');
+
+//Contact
+Route::get('/contact-frontend',[ContactController::class, 'frontendcontactindex'])->name('frontendcontactindex');
+
+//Case Study
+Route::get('/case-study',[CasestudyController::class, 'index'])->name('case.index');
+
 Route::get('/dashboard', function () {
     return view('index');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -56,6 +70,24 @@ Route::middleware('auth')->group(function () {
     Route::post('/sliders', [SliderController::class, 'store'])->name('slider.store');
     Route::put('sliders/{id}', [SliderController::class, 'update'])->name('slider.update');
     Route::delete('sliders/{id}', [SliderController::class, 'destroy'])->name('slider.destroy');
+    
+// Gallery section
+
+// Show gallery page
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+
+// Show gallery list (for admin or data table)
+Route::get('/gallery-list', [GalleryController::class, 'list'])->name('gallery.list');
+
+// Store a new gallery image
+Route::post('/galleries', [GalleryController::class, 'store'])->name('gallery.store');
+
+// Update an existing gallery image
+Route::put('/galleries/{id}', [GalleryController::class, 'update'])->name('gallery.update');
+
+// Delete a gallery image
+Route::delete('/galleries/{id}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+
 
     //Service section
 

@@ -8,6 +8,15 @@
         <div class="container max-w-xl">
             <ul class="breadcrumb nav-x justify-center gap-1 fs-7 sm:fs-6 fw-medium m-0" style="height:65px;">
                 {{-- Breadcrumb dynamic if needed --}}
+                <li><a href="" class="text-white"></a></li>
+                <li></li>
+            </ul>
+        </div>
+    </div>
+    <div class="breadcrumbs panel z-1 py-2 text-dark" style="background-color:#E6EBEF">
+        <div class="container max-w-xl">
+            <ul class="breadcrumb nav-x justify-center gap-1 fs-7 sm:fs-6 fw-medium m-0" style="height:65px;">
+                {{-- Breadcrumb dynamic if needed --}}
                 <li><a href="" class="text-white">Home</a></li>
                 <li>Products</li>
             </ul>
@@ -30,15 +39,19 @@
                         </div>
                         <div>
                             <div class="hstack gap-1 fs-6">
-                                <span>Filter by:</span>
-                                <select name="select" id="filter_by" class="form-select form-control-xs fs-6 w-150px">
-                                    <option value="">Latest</option>
-                                    <option value="" selected>Relevance</option>
-                                    <option value="">Most popular</option>
-                                    <option value="">Trending</option>
-                                    <option value="">Rating</option>
-                                </select>
-                            </div>
+    <span>Filter by Category:</span>
+    <form method="GET" action="">
+        <select name="category_id" id="category_id" class="form-select form-control-xs fs-6 w-150px" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            @foreach($categories as $cat)
+                <option value="{{ $cat->id }}" {{ request('category_id') == $cat->id ? 'selected' : '' }}>
+                    {{ $cat->name }}
+                </option>
+            @endforeach
+        </select>
+    </form>
+</div>
+
                         </div>
                     </div>
                 </header>
